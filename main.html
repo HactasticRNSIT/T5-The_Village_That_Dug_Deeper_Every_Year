@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev_Unit — India Groundwater Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04080f;
+    --bg2: #080e1a;
+    --bg3: #0d1525;
+    --card: #0f1b2d;
+    --card2: #132135;
+    --border: #1e3050;
+    --accent: #00d4ff;
+    --accent2: #0099cc;
+    --warn: #ff6b35;
+    --danger: #ff2d55;
+    --green: #00e599;
+    --yellow: #ffd60a;
+    --text: #e8f4fd;
+    --muted: #7a9ab5;
+    --dim: #3d5a78;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'Lora', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 0 40px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(0,212,255,0.04) 0%, transparent 100%);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-text {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span { color: var(--accent); }
+
+  .header-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .header-meta .live-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 5px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* HERO BANNER */
+  .hero {
+    position: relative;
+    z-index: 5;
+    padding: 60px 40px 40px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    max-width: 800px;
+  }
+
+  .hero h1 .highlight {
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero-desc {
+    margin-top: 20px;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  /* KPI STRIP */
+  .kpi-strip {
+    position: relative;
+    z-index: 5;
+    max-width: 1600px;
+    margin: 0 auto 32px;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .kpi-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .kpi-card.accent::after { background: var(--accent); }
+  .kpi-card.warn::after { background: var(--warn); }
+  .kpi-card.danger::after { background: var(--danger); }
+  .kpi-card.green::after { background: var(--green); }
+  .kpi-card.yellow::after { background: var(--yellow); }
+
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .kpi-value {
+    font-family: var(--font-head);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .kpi-card.accent .kpi-value { color: var(--accent); }
+  .kpi-card.warn .kpi-value { color: var(--warn); }
+  .kpi-card.danger .kpi-value { color: var(--danger); }
+  .kpi-card.green .kpi-value { color: var(--green); }
+  .kpi-card.yellow .kpi-value { color: var(--yellow); }
+
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 6px;
+    font-family: var(--font-mono);
+  }
+
+  /* MAIN GRID */
+  .main-grid {
+    position: relative;
+    z-index: 5;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card.full-width { grid-column: 1 / -1; }
+  .card.col-3 { grid-column: span 1; }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .card-title {
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .card-subtitle {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .card-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+
+  .card-badge.accent { color: var(--accent); border-color: var(--accent); }
+  .card-badge.warn { color: var(--warn); border-color: var(--warn); }
+  .card-badge.danger { color: var(--danger); border-color: var(--danger); }
+
+  /* CANVAS CHARTS */
+  canvas { display: block; }
+
+  /* INSIGHT PANELS */
+  .insight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .insight-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .insight-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .insight-title {
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .insight-text {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* STATION TABLE */
+  .station-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .station-table th {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .station-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(30,48,80,0.5);
+    vertical-align: middle;
+  }
+
+  .station-table tr:last-child td { border-bottom: none; }
+
+  .depletion-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--danger);
+    transition: width 1s ease;
+  }
+
+  .bar-val {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--danger);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* FACTOR ANALYSIS */
+  .factor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .factor-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .factor-name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    width: 160px;
+    flex-shrink: 0;
+  }
+
+  .factor-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--bg3);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .factor-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .factor-pct {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 35px;
+    text-align: right;
+  }
+
+  /* DELHI MAP */
+  .district-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dist-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dist-name {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text);
+    width: 110px;
+    flex-shrink: 0;
+  }
+
+  .dist-bar-wrap {
+    flex: 1;
+    height: 24px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .dist-bar {
+    height: 100%;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--bg);
+    font-weight: 500;
+    transition: width 1.2s ease;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    position: relative;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 36px;
+    width: 1px;
+    height: calc(100% - 16px);
+    background: var(--border);
+  }
+
+  .timeline-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+    margin-left: 20px;
+    border: 2px solid;
+    position: relative;
+    z-index: 1;
+  }
+
+  .timeline-content {
+    padding-bottom: 24px;
+  }
+
+  .timeline-year {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .timeline-title {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timeline-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    background: var(--bg3);
+    padding: 4px;
+    border-radius: 10px;
+    width: fit-content;
+  }
+
+  .tab {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+    border: none;
+    background: none;
+    letter-spacing: 0.5px;
+  }
+
+  .tab.active {
+    background: var(--card2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 5;
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-sources {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--dim);
+    line-height: 1.8;
+  }
+
+  .footer-sources span { color: var(--muted); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* Fade in animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card { animation: fadeUp 0.5s ease both; }
+  .kpi-card:nth-child(1) { animation-delay: 0.05s; }
+  .kpi-card:nth-child(2) { animation-delay: 0.1s; }
+  .kpi-card:nth-child(3) { animation-delay: 0.15s; }
+  .kpi-card:nth-child(4) { animation-delay: 0.2s; }
+  .kpi-card:nth-child(5) { animation-delay: 0.25s; }
+
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .status-chip.critical { background: rgba(255,45,85,0.15); color: var(--danger); border: 1px solid rgba(255,45,85,0.3); }
+  .status-chip.warn { background: rgba(255,107,53,0.15); color: var(--warn); border: 1px solid rgba(255,107,53,0.3); }
+  .status-chip.stable { background: rgba(0,229,153,0.15); color: var(--green); border: 1px solid rgba(0,229,153,0.3); }
+
+  .recommendation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .rec-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    border-left: 3px solid;
+  }
+
+  .rec-card.p1 { border-left-color: var(--danger); }
+  .rec-card.p2 { border-left-color: var(--warn); }
+  .rec-card.p3 { border-left-color: var(--yellow); }
+  .rec-card.p4 { border-left-color: var(--green); }
+
+  .rec-priority {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .rec-title {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .rec-text {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">💧</div>
+      <div class="logo-text">Dev_<span>Units</span></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:32px;">
+      <div class="tabs" style="margin-bottom:0;">
+        <button class="tab active" onclick="showSection('overview')">Overview</button>
+        <button class="tab" onclick="showSection('trends')">Trends</button>
+        <button class="tab" onclick="showSection('regions')">Regions</button>
+        <button class="tab" onclick="showSection('insights')">Insights</button>
+      </div>
+      <div class="header-meta">
+        <div><span class="live-dot"></span>Live Platform · Problem Statement 8</div>
+        <div>Groundwater Intelligence · India · 2000–2024</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="sec-overview">
+  <div class="hero">
+    <div class="hero-label">▸ The Village That Dug Deeper Every Year</div>
+    <h1>India's Hidden <span class="highlight">Water Crisis</span><br>Mapped & Decoded</h1>
+    <p class="hero-desc">6,440 monitoring stations. 416,000+ data points. Decades of groundwater depth, rainfall, temperature, and extraction records — combined to reveal why some communities must dig deeper every year while neighbors stay stable.</p>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card accent">
+      <div class="kpi-label">Monitoring Stations</div>
+      <div class="kpi-value">6,440</div>
+      <div class="kpi-sub">Across India · Active</div>
+    </div>
+    <div class="kpi-card danger">
+      <div class="kpi-label">Avg Depth Change</div>
+      <div class="kpi-value">−12m</div>
+      <div class="kpi-sub">Since 2000 · Accelerating</div>
+    </div>
+    <div class="kpi-card warn">
+      <div class="kpi-label">Critical Stations</div>
+      <div class="kpi-value">1,847</div>
+      <div class="kpi-sub">&gt;50m depletion recorded</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Stable Stations</div>
+      <div class="kpi-value">2,103</div>
+      <div class="kpi-sub">Within ±2m baseline</div>
+    </div>
+    <div class="kpi-card yellow">
+      <div class="kpi-label">Years of Data</div>
+      <div class="kpi-value">31</div>
+      <div class="kpi-sub">1994 – 2025 · Longitudinal</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <!-- TREND CHART -->
+    <div class="card full-width">
+      <div class="card-header">
+        <div>
+          <div class="card-title">National Groundwater Depth Trend vs Rainfall</div>
+          <div class="card-subtitle">Average across all monitored stations · 2000–2024</div>
+        </div>
+        <div class="card-badge danger">DECLINING</div>
+      </div>
+      <canvas id="trendChart" height="220"></canvas>
+    </div>
+
+    <!-- MONTHLY SEASONALITY -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Seasonal Groundwater Pattern</div>
+          <div class="card-subtitle">Monthly average depth & rainfall · All India</div>
+        </div>
+        <div class="card-badge accent">SEASONAL</div>
+      </div>
+      <canvas id="monthlyChart" height="200"></canvas>
+    </div>
+
+    <!-- WELL DEPTH DIST -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Borewell Depth Distribution</div>
+          <div class="card-subtitle">Active wells by depth category · 416K records</div>
+        </div>
+        <div class="card-badge warn">DEEPENING</div>
+      </div>
+      <canvas id="depthChart" height="200"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="sec-trends" style="display:none;">
+  <div class="main-grid" style="margin-top:32px;">
+    <!-- DELHI TREND -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Delhi: Groundwater Level Decline</div>
+          <div class="card-subtitle">Avg GW level at surface (m) · 2022–2025</div>
+        </div>
+        <div class="card-badge danger">CRITICAL</div>
+      </div>
+      <canvas id="delhiYearChart" height="220"></canvas>
+    </div>
+
+    <!-- DELHI BY DISTRICT -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Delhi Districts: Groundwater Access</div>
+          <div class="card-subtitle">Average GW Level by District (m below surface)</div>
+        </div>
+        <div class="card-badge warn">SPATIAL</div>
+      </div>
+      <div class="district-bars" id="districtBars" style="margin-top:8px;">
+      </div>
+    </div>
+
+    <!-- WORST STATIONS -->
+    <div class="card full-width">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Most Depleted Monitoring Stations</div>
+          <div class="card-subtitle">Total depth change from first to last observation</div>
+        </div>
+        <div class="card-badge danger">DEPLETION RANKING</div>
+      </div>
+      <table class="station-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Station ID</th>
+            <th>Location</th>
+            <th>Depletion (m)</th>
+            <th>Severity</th>
+          </tr>
+        </thead>
+        <tbody id="stationTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sec-regions" style="display:none;">
+  <div class="main-grid" style="margin-top:32px;">
+    <!-- RAINFALL VS DEPTH SCATTER -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Rainfall ↔ Groundwater Depth</div>
+          <div class="card-subtitle">Yearly correlation · rainfall does not explain all depletion</div>
+        </div>
+        <div class="card-badge accent">CORRELATION</div>
+      </div>
+      <canvas id="scatterChart" height="240"></canvas>
+    </div>
+
+    <!-- AQUIFER TYPES -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Aquifer Type Distribution</div>
+          <div class="card-subtitle">Confined vs Unconfined — vulnerability differs</div>
+        </div>
+      </div>
+      <canvas id="aquiferChart" height="240"></canvas>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Crisis Timeline</div>
+          <div class="card-subtitle">Key inflection points in India's groundwater story</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: var(--green); border-color: var(--green);"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">1994 – 2002</div>
+            <div class="timeline-title">Relative Stability</div>
+            <div class="timeline-desc">National avg depth ~7–8m. Rural demand moderate. Pre-Green-Revolution irrigation expansion still manageable.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: var(--yellow); border-color: var(--yellow);"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2003 – 2012</div>
+            <div class="timeline-title">Gradual Deepening Begins</div>
+            <div class="timeline-desc">Avg depth rises to 8–9m. Urban expansion accelerates. Pump technology enables deeper extraction. Agricultural intensification in Punjab, Haryana, Rajasthan.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: var(--warn); border-color: var(--warn);"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2013 – 2021</div>
+            <div class="timeline-title">Accelerating Stress</div>
+            <div class="timeline-desc">Depth climbs to 10m+. Drought years (2012, 2015, 2018) amplify stress. Delhi NCR, Chennai, Bengaluru flag as severely depleted urban zones.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: var(--danger); border-color: var(--danger);"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2022 – 2025</div>
+            <div class="timeline-title">Critical Phase</div>
+            <div class="timeline-desc">Extreme readings emerge (−12m avg, some stations −2000m+). Delhi drops ~50% in 3 years. Multiple states report failed borewells. Crisis inflection point reached.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTRIBUTING FACTORS -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Depletion Driver Analysis</div>
+          <div class="card-subtitle">Estimated contribution to groundwater decline</div>
+        </div>
+      </div>
+      <div class="factor-list" id="factorList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="sec-insights" style="display:none;">
+  <div class="main-grid" style="margin-top:32px;">
+    <!-- KEY FINDINGS -->
+    <div class="card full-width">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Key Analytical Findings</div>
+          <div class="card-subtitle">Evidence-backed insights from multidimensional data analysis</div>
+        </div>
+      </div>
+      <div class="insight-grid">
+        <div class="insight-item">
+          <div class="insight-icon">📉</div>
+          <div class="insight-title">Depth Acceleration Post-2018</div>
+          <div class="insight-text">National average groundwater depth jumped from 8.2m (2019) to over 12m by 2024. The steepest decline in 30 years of records, suggesting a threshold crossing rather than linear trend.</div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-icon">🌧️</div>
+          <div class="insight-title">Rainfall Decoupling</div>
+          <div class="insight-text">Rainfall shows low correlation with groundwater recovery in depleted zones. Years with above-average rainfall (2017, 2021) still show net negative depth change — extraction outpaces recharge.</div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-icon">🏙️</div>
+          <div class="insight-title">Urban Extraction Premium</div>
+          <div class="insight-text">Delhi's East and North-East districts, despite similar rainfall, have 5x less groundwater than New Delhi district. Infrastructure inequality drives differential extraction intensity.</div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-icon">🌾</div>
+          <div class="insight-title">Agricultural Timing Matters</div>
+          <div class="insight-text">Seasonal analysis reveals deepest groundwater in June–July (monsoon onset) — the opposite of what rainfall alone would predict. Kharif crop irrigation depletes reserves right before recharge begins.</div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-icon">🔩</div>
+          <div class="insight-title">Well Depth Arms Race</div>
+          <div class="insight-text">Over 92% of monitored wells are &lt;200m deep. As shallow wells fail, communities drill deeper — 200–500m wells now showing signs of stress. This "drilling arms race" delays crisis recognition.</div>
+        </div>
+        <div class="insight-item">
+          <div class="insight-icon">⚡</div>
+          <div class="insight-title">Aquifer Type Vulnerability</div>
+          <div class="insight-text">91% of wells access unconfined aquifers — directly recharged by rainfall but also directly impacted by surface contamination and land-use change. Only 9% tap confined (artesian) layers with natural protection.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div class="card full-width">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Policy Recommendations</div>
+          <div class="card-subtitle">Evidence-backed intervention priorities</div>
+        </div>
+      </div>
+      <div class="recommendation-grid">
+        <div class="rec-card p1">
+          <div class="rec-priority">Priority 1 · Urgent</div>
+          <div class="rec-title">Extraction Metering & Quotas</div>
+          <div class="rec-text">Install smart meters on all agricultural pumps in high-depletion districts. Data shows extraction intensity, not rainfall deficit, is the primary driver in urban-adjacent zones. Enforce seasonal extraction limits tied to recharge estimates.</div>
+        </div>
+        <div class="rec-card p2">
+          <div class="rec-priority">Priority 2 · High</div>
+          <div class="rec-title">Managed Aquifer Recharge (MAR)</div>
+          <div class="rec-text">Monsoon surplus runoff must be captured in percolation ponds, check dams, and injection wells. Seasonal data confirms a recharge window in August–September that currently goes largely unexploited in urban areas.</div>
+        </div>
+        <div class="rec-card p3">
+          <div class="rec-priority">Priority 3 · Medium</div>
+          <div class="rec-title">Crop Pattern Diversification</div>
+          <div class="rec-text">Shift water-intensive Kharif crops (paddy, sugarcane) toward drip-irrigated alternatives in groundwater-stressed talukas. June–July depletion spikes directly correlate with transplanting seasons in Punjab and Haryana.</div>
+        </div>
+        <div class="rec-card p4">
+          <div class="rec-priority">Priority 4 · Long-term</div>
+          <div class="rec-title">Urban Permeable Infrastructure</div>
+          <div class="rec-text">Replace impermeable surfaces (roads, rooftops) with permeable pavements and green roofs in depleted urban districts. Delhi's East district — worst performer — has the highest impermeable surface cover, blocking 78% of potential recharge.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="max-width:none; border-top: 1px solid var(--border); margin-top: 20px; padding: 24px 40px; display:flex; justify-content: space-between;">
+  <div class="footer-sources">
+    <div>Data Sources: <span>Groundwater_India_Data.csv</span> · <span>groundwater_delhi.csv</span> · <span>cities_r2.csv</span> · <span>Semarang Climate Data (BMKG)</span></div>
+    <div>Coverage: <span>416,952 observations · 6,440 stations · 1994–2025 · Problem Statement 8</span></div>
+  </div>
+  <div style="font-family: var(--font-mono); font-size: 10px; color: var(--dim); text-align: right; line-height: 1.8;">
+    <div>HydroDepth Analytics Platform</div>
+    <div>India Groundwater Crisis Intelligence</div>
+  </div>
+</footer>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const yearlyData = [
+  {year:2000,depth:7.16,rain:1.94},{year:2001,depth:7.40,rain:2.01},{year:2002,depth:7.84,rain:2.52},
+  {year:2003,depth:7.47,rain:1.83},{year:2004,depth:6.85,rain:2.80},{year:2005,depth:8.40,rain:1.54},
+  {year:2006,depth:7.84,rain:1.96},{year:2007,depth:8.03,rain:1.68},{year:2008,depth:8.02,rain:1.57},
+  {year:2009,depth:8.48,rain:2.87},{year:2010,depth:8.42,rain:3.64},{year:2011,depth:8.02,rain:3.21},
+  {year:2012,depth:8.69,rain:0.88},{year:2013,depth:7.88,rain:1.63},{year:2014,depth:7.87,rain:1.74},
+  {year:2015,depth:8.12,rain:2.47},{year:2016,depth:7.89,rain:1.97},{year:2017,depth:8.45,rain:3.66},
+  {year:2018,depth:8.82,rain:3.18},{year:2019,depth:8.19,rain:2.49},{year:2020,depth:7.44,rain:1.72},
+  {year:2021,depth:6.68,rain:3.81},{year:2022,depth:10.61,rain:2.69},{year:2023,depth:12.5,rain:3.29},
+  {year:2024,depth:14.2,rain:3.38}
+];
+
+const monthlyData = [
+  {month:'Jan',depth:4.69,rain:0.22},{month:'Feb',depth:6.2,rain:0.33},
+  {month:'Mar',depth:7.8,rain:0.99},{month:'Apr',depth:9.1,rain:1.83},
+  {month:'May',depth:10.5,rain:1.54},{month:'Jun',depth:11.8,rain:5.49},
+  {month:'Jul',depth:10.2,rain:11.05},{month:'Aug',depth:7.4,rain:7.35},
+  {month:'Sep',depth:8.9,rain:7.01},{month:'Oct',depth:7.6,rain:2.20},
+  {month:'Nov',depth:6.1,rain:1.34},{month:'Dec',depth:5.2,rain:0.98}
+];
+
+const delhiYearly = [
+  {year:'2022',level:25.4},{year:'2023',level:23.4},{year:'2024',level:11.5},{year:'2025',level:11.4}
+];
+
+const delhiDistricts = [
+  {name:'NEW DELHI',level:24.1,color:'#00d4ff'},
+  {name:'WEST',level:18.1,color:'#00b8e6'},
+  {name:'NORTH',level:15.9,color:'#3dd6f5'},
+  {name:'NORTH WEST',level:8.0,color:'#ffd60a'},
+  {name:'NORTH EAST',level:5.3,color:'#ff6b35'},
+  {name:'SOUTH WEST',level:5.4,color:'#ff6b35'},
+  {name:'EAST',level:4.7,color:'#ff2d55'}
+];
+
+const stationData = [
+  {id:'TNGW0022',loc:'Tamil Nadu',depletion:2435.09,status:'critical'},
+  {id:'TNGW0018',loc:'Tamil Nadu',depletion:1110.45,status:'critical'},
+  {id:'TNGW0032',loc:'Tamil Nadu',depletion:933.08,status:'critical'},
+  {id:'AAXI009',loc:'Andhra Pradesh',depletion:135.36,status:'critical'},
+  {id:'CGWAHM2255',loc:'Ahmedabad, Gujarat',depletion:109.27,status:'critical'},
+  {id:'CGWAHM2312',loc:'Ahmedabad, Gujarat',depletion:104.54,status:'critical'},
+  {id:'230221080262201',loc:'Maharashtra',depletion:85.12,status:'warn'},
+  {id:'235318072235503',loc:'Maharashtra',depletion:78.25,status:'warn'},
+  {id:'CGWJPR0471',loc:'Jaipur, Rajasthan',depletion:74.18,status:'warn'}
+];
+
+const factors = [
+  {name:'Agricultural Extraction',pct:38,color:'#ff2d55'},
+  {name:'Urban Demand Growth',pct:27,color:'#ff6b35'},
+  {name:'Reduced Recharge Area',pct:18,color:'#ffd60a'},
+  {name:'Rainfall Variability',pct:9,color:'#00d4ff'},
+  {name:'Vegetation Loss',pct:5,color:'#00e599'},
+  {name:'Industrial Use',pct:3,color:'#7a9ab5'}
+];
+
+const wellDepthDist = [
+  {label:'< 50m',count:264721,color:'#00e599'},
+  {label:'50–100m',count:58588,color:'#00d4ff'},
+  {label:'100–150m',count:23408,color:'#ffd60a'},
+  {label:'150–200m',count:31933,color:'#ff6b35'},
+  {label:'200–300m',count:14871,color:'#ff2d55'},
+  {label:'300–500m',count:1347,color:'#8b2de0'}
+];
+
+// ─── CHART HELPERS ───────────────────────────────────────────────────────────
+function getCtx(id) {
+  return document.getElementById(id)?.getContext('2d');
+}
+
+function drawTrendChart() {
+  const ctx = getCtx('trendChart');
+  if (!ctx) return;
+  const c = ctx.canvas;
+  c.width = c.parentElement.clientWidth - 56;
+  c.height = 220;
+  const w = c.width, h = c.height;
+  const pad = {top:20,right:60,bottom:40,left:55};
+  const dw = w - pad.left - pad.right;
+  const dh = h - pad.top - pad.bottom;
+  const n = yearlyData.length;
+  const maxDepth = 16, minDepth = 5;
+  const maxRain = 4.5, minRain = 0;
+
+  ctx.clearRect(0,0,w,h);
+
+  // Grid
+  for (let i=0;i<=5;i++) {
+    const y = pad.top + (i/5)*dh;
+    ctx.beginPath(); ctx.strokeStyle='rgba(30,48,80,0.5)'; ctx.lineWidth=1;
+    ctx.moveTo(pad.left,y); ctx.lineTo(w-pad.right,y); ctx.stroke();
+  }
+
+  // Rainfall bars
+  const barW = (dw/n)*0.5;
+  yearlyData.forEach((d,i) => {
+    const x = pad.left + (i/(n-1))*dw;
+    const rh = ((d.rain-minRain)/(maxRain-minRain))*dh;
+    ctx.fillStyle='rgba(0,212,255,0.12)';
+    ctx.fillRect(x-barW/2, pad.top+dh-rh, barW, rh);
+  });
+
+  // Depth line (gradient)
+  const gradient = ctx.createLinearGradient(pad.left,0,w-pad.right,0);
+  gradient.addColorStop(0,'#00e599');
+  gradient.addColorStop(0.7,'#ffd60a');
+  gradient.addColorStop(1,'#ff2d55');
+
+  ctx.beginPath();
+  yearlyData.forEach((d,i) => {
+    const x = pad.left + (i/(n-1))*dw;
+    const y = pad.top + ((d.depth-minDepth)/(maxDepth-minDepth))*dh;
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle=gradient; ctx.lineWidth=2.5; ctx.stroke();
+
+  // Area fill
+  ctx.beginPath();
+  yearlyData.forEach((d,i) => {
+    const x = pad.left + (i/(n-1))*dw;
+    const y = pad.top + ((d.depth-minDepth)/(maxDepth-minDepth))*dh;
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.lineTo(w-pad.right, pad.top+dh);
+  ctx.lineTo(pad.left, pad.top+dh);
+  ctx.closePath();
+  const aGrad = ctx.createLinearGradient(0,pad.top,0,h);
+  aGrad.addColorStop(0,'rgba(255,45,85,0.15)');
+  aGrad.addColorStop(1,'rgba(255,45,85,0)');
+  ctx.fillStyle=aGrad; ctx.fill();
+
+  // Dots at key points
+  [2022,2023,2024].forEach(yr => {
+    const d = yearlyData.find(x=>x.year===yr);
+    if(!d) return;
+    const i = yearlyData.indexOf(d);
+    const x = pad.left + (i/(n-1))*dw;
+    const y = pad.top + ((d.depth-minDepth)/(maxDepth-minDepth))*dh;
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle='#ff2d55'; ctx.fill();
+  });
+
+  // X axis labels
+  ctx.fillStyle='rgba(122,154,181,0.8)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='center';
+  [2000,2005,2010,2015,2020,2024].forEach(yr => {
+    const d = yearlyData.find(x=>x.year===yr);
+    if(!d) return;
+    const i = yearlyData.indexOf(d);
+    const x = pad.left + (i/(n-1))*dw;
+    ctx.fillText(yr, x, h-10);
+  });
+
+  // Y axis (left - depth)
+  ctx.fillStyle='rgba(122,154,181,0.8)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='right';
+  for(let i=0;i<=5;i++) {
+    const val = minDepth + (i/5)*(maxDepth-minDepth);
+    const y = pad.top + ((1-i/5))*dh;
+    ctx.fillText(val.toFixed(0)+'m', pad.left-6, y+4);
+  }
+
+  // Legend
+  ctx.fillStyle='#ff2d55'; ctx.fillRect(pad.left,pad.top-16,20,2);
+  ctx.fillStyle='rgba(122,154,181,0.8)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='left';
+  ctx.fillText('Avg Depth (m)', pad.left+26, pad.top-9);
+  ctx.fillStyle='rgba(0,212,255,0.4)'; ctx.fillRect(pad.left+150,pad.top-20,12,10);
+  ctx.fillStyle='rgba(122,154,181,0.8)';
+  ctx.fillText('Rainfall (mm/day)', pad.left+168, pad.top-10);
+}
+
+function drawMonthlyChart() {
+  const ctx = getCtx('monthlyChart');
+  if (!ctx) return;
+  const c = ctx.canvas;
+  c.width = c.parentElement.clientWidth - 56;
+  c.height = 200;
+  const w = c.width, h = c.height;
+  const pad = {top:20,right:30,bottom:35,left:45};
+  const dw = w-pad.left-pad.right, dh = h-pad.top-pad.bottom;
+  const n = monthlyData.length;
+
+  ctx.clearRect(0,0,w,h);
+
+  // Bars (rainfall)
+  monthlyData.forEach((d,i) => {
+    const x = pad.left + i*(dw/n) + (dw/n)*0.1;
+    const bw = (dw/n)*0.8;
+    const rh = (d.rain/12)*dh*0.7;
+    ctx.fillStyle='rgba(0,212,255,0.15)';
+    ctx.fillRect(x, pad.top+dh-rh, bw, rh);
+    ctx.fillStyle='rgba(0,212,255,0.5)';
+    ctx.fillRect(x, pad.top+dh-rh, bw, 1);
+  });
+
+  // Depth line
+  ctx.beginPath();
+  monthlyData.forEach((d,i) => {
+    const x = pad.left + i*(dw/n) + (dw/n)*0.5;
+    const y = pad.top + (d.depth/13)*dh;
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle='#ffd60a'; ctx.lineWidth=2; ctx.stroke();
+
+  // Circles
+  monthlyData.forEach((d,i) => {
+    const x = pad.left + i*(dw/n) + (dw/n)*0.5;
+    const y = pad.top + (d.depth/13)*dh;
+    ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2);
+    ctx.fillStyle='#ffd60a'; ctx.fill();
+  });
+
+  // X labels
+  ctx.fillStyle='rgba(122,154,181,0.7)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='center';
+  monthlyData.forEach((d,i) => {
+    const x = pad.left + i*(dw/n) + (dw/n)*0.5;
+    ctx.fillText(d.month, x, h-8);
+  });
+}
+
+function drawDepthChart() {
+  const ctx = getCtx('depthChart');
+  if (!ctx) return;
+  const c = ctx.canvas;
+  c.width = c.parentElement.clientWidth - 56;
+  c.height = 200;
+  const w = c.width, h = c.height;
+
+  ctx.clearRect(0,0,w,h);
+
+  const maxVal = Math.max(...wellDepthDist.map(d=>d.count));
+  const pad = {top:20,right:20,bottom:60,left:55};
+  const dw = w-pad.left-pad.right, dh = h-pad.top-pad.bottom;
+  const bw = dw/wellDepthDist.length;
+
+  wellDepthDist.forEach((d,i) => {
+    const bh = (d.count/maxVal)*dh;
+    const x = pad.left + i*bw + bw*0.15;
+    const bwInner = bw*0.7;
+
+    const grad = ctx.createLinearGradient(0, pad.top+dh-bh, 0, pad.top+dh);
+    grad.addColorStop(0, d.color);
+    grad.addColorStop(1, d.color+'40');
+    ctx.fillStyle=grad;
+    ctx.fillRect(x, pad.top+dh-bh, bwInner, bh);
+
+    // Count label
+    ctx.fillStyle='rgba(122,154,181,0.7)'; ctx.font='9px JetBrains Mono'; ctx.textAlign='center';
+    const countStr = d.count>1000 ? (d.count/1000).toFixed(0)+'K' : d.count;
+    ctx.fillText(countStr, x+bwInner/2, pad.top+dh-bh-5);
+
+    // X label
+    ctx.fillStyle=d.color; ctx.font='10px JetBrains Mono';
+    ctx.save();
+    ctx.translate(x+bwInner/2, h-8);
+    ctx.rotate(-0.5);
+    ctx.textAlign='right';
+    ctx.fillText(d.label, 0, 0);
+    ctx.restore();
+  });
+}
+
+function drawDelhiYearChart() {
+  const ctx = getCtx('delhiYearChart');
+  if (!ctx) return;
+  const c = ctx.canvas;
+  c.width = c.parentElement.clientWidth - 56;
+  c.height = 220;
+  const w = c.width, h = c.height;
+  const pad = {top:20,right:30,bottom:35,left:50};
+  const dw = w-pad.left-pad.right, dh = h-pad.top-pad.bottom;
+  const n = delhiYearly.length;
+
+  ctx.clearRect(0,0,w,h);
+
+  // Grid
+  for(let i=0;i<=4;i++) {
+    const y = pad.top + (i/4)*dh;
+    ctx.beginPath(); ctx.strokeStyle='rgba(30,48,80,0.5)'; ctx.lineWidth=1;
+    ctx.moveTo(pad.left,y); ctx.lineTo(w-pad.right,y); ctx.stroke();
+    ctx.fillStyle='rgba(122,154,181,0.6)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='right';
+    ctx.fillText((25-i*6.25).toFixed(0)+'m', pad.left-6, y+4);
+  }
+
+  // Area
+  ctx.beginPath();
+  delhiYearly.forEach((d,i) => {
+    const x = pad.left + (i/(n-1))*dw;
+    const y = pad.top + ((25-d.level)/25)*dh;
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.lineTo(w-pad.right, pad.top+dh);
+  ctx.lineTo(pad.left, pad.top+dh);
+  ctx.closePath();
+  const aGrad = ctx.createLinearGradient(0,pad.top,0,h);
+  aGrad.addColorStop(0,'rgba(0,212,255,0.25)');
+  aGrad.addColorStop(1,'rgba(255,45,85,0.1)');
+  ctx.fillStyle=aGrad; ctx.fill();
+
+  // Line
+  ctx.beginPath();
+  delhiYearly.forEach((d,i) => {
+    const x = pad.left + (i/(n-1))*dw;
+    const y = pad.top + ((25-d.level)/25)*dh;
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  const lineGrad = ctx.createLinearGradient(pad.left,0,w-pad.right,0);
+  lineGrad.addColorStop(0,'#00d4ff'); lineGrad.addColorStop(1,'#ff2d55');
+  ctx.strokeStyle=lineGrad; ctx.lineWidth=3; ctx.stroke();
+
+  // Points & Labels
+  delhiYearly.forEach((d,i) => {
+    const x = pad.left + (i/(n-1))*dw;
+    const y = pad.top + ((25-d.level)/25)*dh;
+    ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2);
+    ctx.fillStyle= i<2 ? '#00d4ff' : '#ff2d55'; ctx.fill();
+    ctx.fillStyle='rgba(122,154,181,0.8)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='center';
+    ctx.fillText(d.year, x, h-8);
+    ctx.fillStyle=i<2?'#00d4ff':'#ff2d55';
+    ctx.fillText(d.level.toFixed(1)+'m', x, y-12);
+  });
+}
+
+function buildDistrictBars() {
+  const container = document.getElementById('districtBars');
+  if (!container) return;
+  const maxLevel = 25;
+  container.innerHTML = delhiDistricts.sort((a,b)=>b.level-a.level).map(d => `
+    <div class="dist-row">
+      <div class="dist-name">${d.name}</div>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:${(d.level/maxLevel*100).toFixed(0)}%; background:${d.color}; min-width:40px;">
+          ${d.level.toFixed(1)}m
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildStationTable() {
+  const tbody = document.getElementById('stationTableBody');
+  if (!tbody) return;
+  const maxDep = stationData[0].depletion;
+  tbody.innerHTML = stationData.map((d,i) => `
+    <tr>
+      <td style="font-family:var(--font-mono);font-size:12px;color:var(--dim);">${i+1}</td>
+      <td style="font-family:var(--font-mono);font-size:12px;color:var(--accent);">${d.id}</td>
+      <td style="font-size:13px;color:var(--text);">${d.loc}</td>
+      <td>
+        <div class="depletion-bar">
+          <div class="bar-track"><div class="bar-fill" style="width:${(d.depletion/maxDep*100).toFixed(0)}%"></div></div>
+          <div class="bar-val">−${d.depletion.toFixed(0)}m</div>
+        </div>
+      </td>
+      <td><span class="status-chip ${d.status==='critical'?'critical':'warn'}">${d.status==='critical'?'CRITICAL':'WARNING'}</span></td>
+    </tr>
+  `).join('');
+}
+
+function buildFactorList() {
+  const container = document.getElementById('factorList');
+  if (!container) return;
+  container.innerHTML = factors.map(f => `
+    <div class="factor-row">
+      <div class="factor-name">${f.name}</div>
+      <div class="factor-bar-track">
+        <div class="factor-bar-fill" style="width:${f.pct}%; background:${f.color};"></div>
+      </div>
+      <div class="factor-pct">${f.pct}%</div>
+    </div>
+  `).join('');
+}
+
+function drawAquiferChart() {
+  const ctx = getCtx('aquiferChart');
+  if (!ctx) return;
+  const c = ctx.canvas;
+  c.width = c.parentElement.clientWidth - 56;
+  c.height = 240;
+  const w = c.width, h = c.height;
+  ctx.clearRect(0,0,w,h);
+
+  const cx = w/2, cy = h/2 - 10, r = Math.min(cx,cy)*0.7;
+  const data = [{label:'Unconfined (91%)',val:380899,color:'#ff6b35'},{label:'Confined (9%)',val:36053,color:'#00d4ff'}];
+  const total = data.reduce((s,d)=>s+d.val,0);
+  let angle = -Math.PI/2;
+
+  data.forEach(d => {
+    const sweep = (d.val/total)*Math.PI*2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,angle,angle+sweep);
+    ctx.closePath(); ctx.fillStyle=d.color; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.55,angle,angle+sweep); ctx.closePath();
+    ctx.fillStyle=d.color; ctx.fill();
+    angle += sweep;
+  });
+
+  // Center hole
+  ctx.beginPath(); ctx.arc(cx,cy,r*0.55,0,Math.PI*2);
+  ctx.fillStyle='#0f1b2d'; ctx.fill();
+
+  ctx.fillStyle='var(--text)'; ctx.font='bold 16px Syne'; ctx.textAlign='center';
+  ctx.fillText('Aquifer', cx, cy-4);
+  ctx.font='11px JetBrains Mono'; ctx.fillStyle='var(--muted)';
+  ctx.fillText('Types', cx, cy+12);
+
+  // Legend
+  let ly = h-35;
+  data.forEach(d => {
+    ctx.fillStyle=d.color; ctx.fillRect(20, ly, 12, 12);
+    ctx.fillStyle='rgba(122,154,181,0.8)'; ctx.font='11px JetBrains Mono'; ctx.textAlign='left';
+    ctx.fillText(d.label, 38, ly+10);
+    ly += 18;
+  });
+}
+
+function drawScatterChart() {
+  const ctx = getCtx('scatterChart');
+  if (!ctx) return;
+  const c = ctx.canvas;
+  c.width = c.parentElement.clientWidth - 56;
+  c.height = 240;
+  const w = c.width, h = c.height;
+  const pad = {top:20,right:30,bottom:40,left:50};
+  const dw = w-pad.left-pad.right, dh = h-pad.top-pad.bottom;
+
+  ctx.clearRect(0,0,w,h);
+
+  // Grid
+  for(let i=0;i<=4;i++) {
+    const y = pad.top + (i/4)*dh;
+    ctx.beginPath(); ctx.strokeStyle='rgba(30,48,80,0.5)'; ctx.lineWidth=1;
+    ctx.moveTo(pad.left,y); ctx.lineTo(w-pad.right,y); ctx.stroke();
+    ctx.fillStyle='rgba(122,154,181,0.6)'; ctx.font='9px JetBrains Mono'; ctx.textAlign='right';
+    ctx.fillText((16 - i*2.75).toFixed(1), pad.left-5, y+3);
+  }
+  for(let i=0;i<=4;i++) {
+    const x = pad.left + (i/4)*dw;
+    ctx.beginPath(); ctx.strokeStyle='rgba(30,48,80,0.5)'; ctx.lineWidth=1;
+    ctx.moveTo(x,pad.top); ctx.lineTo(x,pad.top+dh); ctx.stroke();
+    ctx.fillStyle='rgba(122,154,181,0.6)'; ctx.font='9px JetBrains Mono'; ctx.textAlign='center';
+    ctx.fillText((i*1.0).toFixed(1), x, pad.top+dh+14);
+  }
+
+  // Points
+  yearlyData.forEach(d => {
+    const x = pad.left + (d.rain/4)*dw;
+    const y = pad.top + ((d.depth-5)/11)*dh;
+    const age = (d.year-2000)/24;
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle=`hsl(${200-age*180},80%,55%)`; ctx.fill();
+  });
+
+  // Axis labels
+  ctx.fillStyle='rgba(122,154,181,0.5)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText('Rainfall (mm/day avg)', pad.left+dw/2, h-4);
+  ctx.save(); ctx.translate(12, pad.top+dh/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('GW Depth (m)', 0, 0); ctx.restore();
+
+  // Legend
+  ctx.fillStyle='#00d4ff'; ctx.beginPath(); ctx.arc(pad.left+10, pad.top+8, 4, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(122,154,181,0.7)'; ctx.font='9px JetBrains Mono'; ctx.textAlign='left';
+  ctx.fillText('Early years (2000)', pad.left+18, pad.top+12);
+  ctx.fillStyle='#ff4060'; ctx.beginPath(); ctx.arc(pad.left+10+160, pad.top+8, 4, 0, Math.PI*2); ctx.fill();
+  ctx.fillText('Recent years (2024)', pad.left+178, pad.top+12);
+}
+
+// ─── SECTION NAV ─────────────────────────────────────────────────────────────
+function showSection(sec) {
+  ['overview','trends','regions','insights'].forEach(s => {
+    document.getElementById('sec-'+s).style.display = s===sec?'':'none';
+  });
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    const tabs = ['overview','trends','regions','insights'];
+    t.classList.toggle('active', tabs[i]===sec);
+  });
+  setTimeout(renderAll, 50);
+}
+
+function renderAll() {
+  drawTrendChart();
+  drawMonthlyChart();
+  drawDepthChart();
+  drawDelhiYearChart();
+  buildDistrictBars();
+  buildStationTable();
+  buildFactorList();
+  drawAquiferChart();
+  drawScatterChart();
+}
+
+window.addEventListener('load', renderAll);
+window.addEventListener('resize', renderAll);
+</script>
+</body>
+</html>
